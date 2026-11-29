@@ -73,6 +73,8 @@ char	*get_next_line(int fd)
 			return (NULL);
 		buffer[n] = '\0';
 		remain = ft_substr(buffer, 0, n);
+		if (remain == NULL)
+			return (NULL);
 	}
 	while (ft_strchr(remain, '\n') == NULL && n != 0)
 	{
@@ -80,6 +82,7 @@ char	*get_next_line(int fd)
 			if (n < 0)
 			{
 				free (remain);
+				remain = NULL;
 				return (NULL);
 			}
 			if (n == 0)
@@ -91,12 +94,19 @@ char	*get_next_line(int fd)
 			}
 			buffer[n] = '\0';
 			tmp = ft_strjoin(remain, buffer);
+			free (remain);
+			remain = NULL;
 			if (tmp == NULL)
 				return (NULL);
-			free (remain);
 			remain = tmp;
 	}			
 	readline = fillnextline(remain);
+	if (readline == NULL)
+	{
+		free(remain);
+		remain = NULL;
+		return (NULL);
+	}
 	if (n > 0)
 		remain = fillremain(remain);
 	return (readline);
