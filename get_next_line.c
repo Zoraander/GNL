@@ -6,7 +6,7 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:54:49 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/11/29 17:45:26 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:35:28 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ char	*fillnextline(char *remain)
 
 char	*get_next_line(int fd)
 {
-	char	buffer[BUFFER_SIZE +1];
+	char	*buffer;
 	static char	*remain;
 	char	*tmp;
 	char	*readline; 
@@ -66,49 +66,50 @@ char	*get_next_line(int fd)
 	n = 1;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	buffer = malloc(sizeof(char) * BUFFER_SIZE +1);
+	if (buffer == NULL)
+		return (ft_free(buffer));
 	if (remain == 0)
 	{	
 		n = read(fd, buffer, BUFFER_SIZE);
 		if (n <= 0)
-			return (NULL);
+			return (ft_free(buffer));
 		buffer[n] = '\0';
 		remain = ft_substr(buffer, 0, n);
 		if (remain == NULL)
-			return (NULL);
+			return (ft_free(buffer));
 	}
 	while (ft_strchr(remain, '\n') == NULL && n != 0)
 	{
 			n = read(fd, buffer, BUFFER_SIZE);
+			buffer[n] = '\0';
 			if (n < 0)
 			{
-				free (remain);
-				remain = NULL;
-				return (NULL);
+				remain = ft_free(remain);
+				return (ft_free(buffer));
 			}
 			if (n == 0)
 			{
 				readline = fillnextline(remain);
-				free(remain);
-				remain = NULL;
+				ft_free(buffer);
+				remain = ft_free(remain);
 				return (readline);
 			}
-			buffer[n] = '\0';
 			tmp = ft_strjoin(remain, buffer);
-			free (remain);
-			remain = NULL;
+			remain = ft_free(remain);
 			if (tmp == NULL)
-				return (NULL);
+				return (ft_free(buffer));
 			remain = tmp;
 	}			
 	readline = fillnextline(remain);
 	if (readline == NULL)
 	{
-		free(remain);
-		remain = NULL;
-		return (NULL);
+		remain = ft_free(remain);
+		return (ft_free(buffer));
 	}
 	if (n > 0)
 		remain = fillremain(remain);
+	ft_free(buffer);
 	return (readline);
 }
 

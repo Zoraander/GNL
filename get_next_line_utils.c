@@ -6,7 +6,7 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:24:46 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/11/29 17:30:47 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:11:42 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,3 +93,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub[j] = '\0';
 	return (sub);
 }
+
+char	*ft_free(char	*remain)
+{
+	free(remain);
+	return (NULL);
+}
+
