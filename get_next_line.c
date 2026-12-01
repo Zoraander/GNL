@@ -6,7 +6,7 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:54:49 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/11/30 17:35:28 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:45:03 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	buffer = malloc(sizeof(char) * BUFFER_SIZE +1);
 	if (buffer == NULL)
-		return (ft_free(buffer));
+		return (NULL);
 	if (remain == 0)
 	{	
 		n = read(fd, buffer, BUFFER_SIZE);
@@ -113,13 +113,13 @@ char	*get_next_line(int fd)
 	return (readline);
 }
 
-/*int main()
+int main()
 {
 	int fd = open("text.txt", O_RDONLY);
 	if (fd == -1)
 		return (-1);
 	char *retour = get_next_line(fd);
-*/
+
 /*	printf("AVANT GNL 1\n");
 retour = get_next_line(fd);
 printf("RETOUR 1 : %s\n", retour);
@@ -134,13 +134,13 @@ printf("AVANT GNL 3\n");
 retour = get_next_line(fd);
 printf("RETOUR 3 : %s\n", retour);
 free(retour);*/
-/*	while (retour != NULL)
+	while (retour != NULL)
 	{
 		printf("%s", retour);
 		free (retour);
 		retour = get_next_line(fd);
 	}
-*/
+
 /*	char *retour = get_next_line(fd);
 	printf("%s\n", retour);
 	char *retour2 = get_next_line(fd);
@@ -148,6 +148,6 @@ free(retour);*/
 	char *retour3 = get_next_line(fd);
 	printf("%s\n", retour3);
 	printf("%d\n", fd);*/
-/*	close(fd);
+	close(fd);
 	return (0);
-}*/
+}

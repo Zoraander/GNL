@@ -6,7 +6,7 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:44:28 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/11/30 15:16:46 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:28:18 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,8 @@ char    *ft_strjoin(char const *s1, char const *s2);
 char    *ft_strchr(const char *s, int c);
 size_t  ft_strlen(const char *s);
 char    *ft_substr(char const *s, unsigned int start, size_t len);
+char    *fillremainzero(char *remain, int fd, ssize_t n);
+char    *looknextline(int fd, char *buffer, char *remain);
+
 
 #endif
