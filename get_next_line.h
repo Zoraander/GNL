@@ -27,7 +27,6 @@ char    *ft_strjoin(char const *s1, char const *s2);
 char    *ft_strchr(const char *s, int c);
 size_t  ft_strlen(const char *s);
 char    *ft_substr(char const *s, unsigned int start, size_t len);
-char    *fillremainzero(char *remain, int fd, ssize_t n);
 char    *looknextline(int fd, char *buffer, char *remain);
 
 

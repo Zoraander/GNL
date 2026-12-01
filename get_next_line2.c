@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line2.c                                   :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:54:49 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/12/01 19:44:56 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:45:03 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,90 +55,60 @@ char	*fillnextline(char *remain)
 	return (readline);
 }
 
-int	lookforline(int fd, char **remain, char *buffer)
-{
-	ssize_t	(n) =1;
-	char	*tmp;
-	while (ft_strchr(*remain, '\n') == NULL && n != 0)
-	{
-			n = read(fd, buffer, BUFFER_SIZE);
-			if (n < 0)
-				return (-1);
-			if (n == 0 && *remain == 0)
-				return (-1);
-			else
-				buffer[n] = '\0';
-			if (*remain == 0)
-				*remain = ft_substr(buffer, 0, n);
-			else
-			{
-				tmp = ft_strjoin(*remain, buffer);
-				*remain = ft_free(*remain);
-			}
-			if (tmp == NULL || *remain == NULL)
-				return (-1);
-			*remain = tmp;
-	}
-	return (1);
-}			
-
-int	initremain(int fd, char **remain, char *buffer)
-{
-	ssize_t	n;
-
-	if (*remain == 0)
-	{	
-		n = read(fd, buffer, BUFFER_SIZE);
-		if (n <= 0)
-			return (-1);
-		buffer[n] = '\0';
-		*remain = ft_substr(buffer, 0, n);
-		if (*remain == NULL)
-			return (-1);
-	}
-	return (1);
-}
-	
-
 char	*get_next_line(int fd)
 {
 	char	*buffer;
 	static char	*remain;
+	char	*tmp;
 	char	*readline; 
-	int (ret) = 0;
+	ssize_t	n;
+
+	n = 1;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(sizeof(char) * BUFFER_SIZE +1);
 	if (buffer == NULL)
 		return (NULL);
-	ret = initremain(fd, &remain, buffer);
-	if (ret == -1)
-	{
-		remain = ft_free(remain);
-		return (ft_free(buffer));
+	if (remain == 0)
+	{	
+		n = read(fd, buffer, BUFFER_SIZE);
+		if (n <= 0)
+			return (ft_free(buffer));
+		buffer[n] = '\0';
+		remain = ft_substr(buffer, 0, n);
+		if (remain == NULL)
+			return (ft_free(buffer));
 	}
-	ret = lookforline(fd, &remain, buffer);
-	if (ret == -1)
+	while (ft_strchr(remain, '\n') == NULL && n != 0)
 	{
-		remain = ft_free(remain);
-		return (ft_free(buffer));
-	}
-	else if (ret == 0 && remain[0] == '\0')
-	{
-		remain = ft_free(remain);
-		return (ft_free(buffer));
-	}
-	else
-		readline = fillnextline(remain); 
+			n = read(fd, buffer, BUFFER_SIZE);
+			buffer[n] = '\0';
+			if (n < 0)
+			{
+				remain = ft_free(remain);
+				return (ft_free(buffer));
+			}
+			if (n == 0)
+			{
+				readline = fillnextline(remain);
+				ft_free(buffer);
+				remain = ft_free(remain);
+				return (readline);
+			}
+			tmp = ft_strjoin(remain, buffer);
+			remain = ft_free(remain);
+			if (tmp == NULL)
+				return (ft_free(buffer));
+			remain = tmp;
+	}			
+	readline = fillnextline(remain);
 	if (readline == NULL)
 	{
 		remain = ft_free(remain);
 		return (ft_free(buffer));
 	}
-	if (ret == 1)
+	if (n > 0)
 		remain = fillremain(remain);
-	else
-		remain = ft_free(remain);
 	ft_free(buffer);
 	return (readline);
 }
@@ -170,6 +140,17 @@ free(retour);*/
 		free (retour);
 		retour = get_next_line(fd);
 	}
+retour = get_next_line(fd);
+printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
+free(retour);
+
+retour = get_next_line(fd);
+printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
+free(retour);
+
+retour = get_next_line(fd);
+printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
+free(retour);
 
 /*	char *retour = get_next_line(fd);
 	printf("%s\n", retour);
