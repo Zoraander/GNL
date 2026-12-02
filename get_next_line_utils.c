@@ -6,13 +6,13 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:24:46 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/12/01 11:45:57 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:00:31 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <unistd.h>
-#include <fcntl.h>
+//#include <fcntl.h>
 #include "get_next_line.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -99,4 +99,3 @@ char	*ft_free(char	*remain)
 	free(remain);
 	return (NULL);
 }
-

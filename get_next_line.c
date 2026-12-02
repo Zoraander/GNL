@@ -1,27 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line2.c                                   :+:      :+:    :+:   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:54:49 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/12/01 19:44:56 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:00:21 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <unistd.h>
-#include <fcntl.h>
-#include <stdlib.h>
+//#include <fcntl.h>
+//#include <stdlib.h>
 #include "get_next_line.h"
-#include <stdio.h>
 
 char	*fillremain(char *remain)
 {
 	size_t	i;
 	size_t	j;
-	
+
 	i = 0;
 	j = 0;
 	if (remain == NULL)
@@ -48,7 +47,7 @@ char	*fillnextline(char *remain)
 	if (remain == NULL || remain[0] == '\0')
 		return (NULL);
 	if (ft_strchr(remain, '\n') != NULL)
-		size = ft_strchr(remain, '\n') +1  - ((char *)&remain[0]);
+		size = ft_strchr(remain, '\n') + 1 - ((char *)&remain[0]);
 	else
 		size = ft_strlen(remain);
 	readline = ft_substr(remain, 0, size);
@@ -57,40 +56,39 @@ char	*fillnextline(char *remain)
 
 int	lookforline(int fd, char **remain, char *buffer)
 {
-	ssize_t	(n) =1;
-	char	*tmp;
+	char *(tmp);
+	ssize_t (n) = 1;
 	while (*remain == NULL || (ft_strchr(*remain, '\n') == NULL && n != 0))
 	{
-			n = read(fd, buffer, BUFFER_SIZE);
-			if  (n < 0)
+		n = read(fd, buffer, BUFFER_SIZE);
+		if (n <= 0)
+			return (n);
+		buffer[n] = '\0';
+		if (n > 0 && *remain == 0)
+		{
+			*remain = ft_substr(buffer, 0, n);
+			if (*remain == NULL)
 				return (-1);
-			else if (n == 0)
-				return (0);
-			buffer[n] = '\0';
-			if (n > 0 && *remain == 0)
-			{
-				if (!(*remain = ft_substr(buffer, 0, n)))
-					return (-1);
-			}
-			else
-			{
-				if (!(tmp = ft_strjoin(*remain, buffer)))
-					return (-1);
-				*remain = ft_free(*remain);
-				*remain = tmp;
-			}
+		}
+		else
+		{
+			tmp = ft_strjoin(*remain, buffer);
+			if (tmp == NULL)
+				return (-1);
+			*remain = ft_free(*remain);
+			*remain = tmp;
+		}
 	}
 	return (1);
-}			
+}
 
 char	*get_next_line(int fd)
 {
-	char	*buffer;
+	char		*buffer;
 	static char	*remain;
-	char	*readline; 
-	int (ret) = 0;
+	char		*readline;
 
-	readline = 0;
+	int (ret) = 0;
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	buffer = malloc(sizeof(char) * BUFFER_SIZE +1);
