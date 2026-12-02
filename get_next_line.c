@@ -6,14 +6,10 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 15:54:49 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/12/02 19:00:21 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:35:03 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
-#include <unistd.h>
-//#include <fcntl.h>
-//#include <stdlib.h>
 #include "get_next_line.h"
 
 char	*fillremain(char *remain)
@@ -110,7 +106,10 @@ char	*get_next_line(int fd)
 	return (readline);
 }
 
-/*int main()
+/*#include <stdio.h>
+#include <fcntl.h>
+
+int main()
 {
 	int fd = open("text.txt", O_RDONLY);
 	if (fd == -1)
@@ -138,24 +137,7 @@ free(retour);*/
 		retour = get_next_line(fd);
 	}
 
-retour = get_next_line(fd);
-printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
-free(retour);
 
-retour = get_next_line(fd);
-printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
-free(retour);
-
-retour = get_next_line(fd);
-printf("Retour après EOF : %s\n", retour == NULL ? "NULL" : retour);
-free(retour);*/
-/*	char *retour = get_next_line(fd);
-	printf("%s\n", retour);
-	char *retour2 = get_next_line(fd);
-	printf("%s\n", retour2);
-	char *retour3 = get_next_line(fd);
-	printf("%s\n", retour3);
-	printf("%d\n", fd);*/
-/*	close(fd);
+	close(fd);
 	return (0);
 }*/

@@ -77,7 +77,4 @@ AI was used as a learning assistant during the project.
 
 It helped with:
 - Understanding file descriptors, `read()` and static variables.
-- Understanding memory allocation and memory management.
 - Analysing errors and debugging specific functions.
-- Understanding edge cases and testing the implementation.
-- Reviewing and documenting the algorithm.

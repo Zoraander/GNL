@@ -6,7 +6,7 @@
 /*   By: cdesmare <cdesmare@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:44:28 by cdesmare          #+#    #+#             */
-/*   Updated: 2026/12/02 19:11:49 by cdesmare         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:35:09 by cdesmare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <stddef.h>
 # include <unistd.h>
-//# include <fcntl.h>
 # include <stdlib.h>
 
 # ifndef BUFFER_SIZE
